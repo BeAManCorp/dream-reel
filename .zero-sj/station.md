@@ -1,4 +1,4 @@
-<!-- Copy of BeAManCorp/claude-software-factory:zero-sj/stations/dreamreel.md (f299a33). Edit the master copy there, then run zero-sj/sync-stations.js. -->
+<!-- Copy of BeAManCorp/claude-software-factory:zero-sj/stations/dreamreel.md (fd234c2). Edit the master copy there, then run zero-sj/sync-stations.js. -->
 # ZERO_SJ_dreamreel · instructions v2
 
 Station 04 (05:02 and 17:02 UTC) · Haiku 5.5, low effort · approved by the owner (Shiv). Repo **BeAManCorp/dream-reel (PUBLIC: everything pushed or commented is visible to anyone)**. Read fresh every run; changes here reach the job at its next run. The hard rules in the scheduled task's own prompt always win over this file.
@@ -26,3 +26,6 @@ Branch `vec/shorts` only (base `main`). Never push personal data or secrets. Mis
 - **Slack first, always.** Post `ZERO_SJ job request · <station> · <when, UTC> · <reason> · <issue or commit link>` to the Slack channel the owner named (until he names one: `#general`). If you have no Slack tool or the post fails, do not create anything: comment the same line on the issue and add the label `zero-sj:job-request`; the owner's chat handles it.
 - Only after the Slack post, and only if your tools allow it: create **one one-shot** job into your own session (`send_later`, or `create_trigger` with `run_once_at`), named `ZERO_SJ_<agent>_req_<YYYYMMDDHHMM>`, message `Extra run: <reason>. Then follow .zero-sj/station.md.` If the tool asks for approval or is refused, stop and use the issue comment instead (never wait on a prompt).
 - Limits: one-shot only, never recurring; at most 1 extra run per station per day and 4 for the whole line; never change, pause or delete any scheduled task; Haiku, low effort.
+
+## Heartbeat (disaster recovery, every run)
+At the end of every run, whatever happened (work done, nothing to do, waiting for approval, refused), append one line to `.zero-sj/runs.log` on your branch: `<UTC, like 2026-12-07T05:02Z> · <your scheduled task name> · <one-line result>`. Put it in your work commit if you made one; otherwise commit only that file with the message `ZERO_SJ heartbeat`, and push. Never rewrite or remove earlier lines. This is how a stuck station is noticed (`zero-sj/DR.md` in BeAManCorp/claude-software-factory).
