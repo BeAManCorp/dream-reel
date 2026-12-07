@@ -1,0 +1,21 @@
+<!-- Copy of BeAManCorp/claude-software-factory:zero-sj/stations/dreamreel.md (d580758). Edit the master copy there, then run zero-sj/sync-stations.js. -->
+# ZERO_SJ_dreamreel · instructions v2
+
+Station 04 (:17 UTC) · Haiku 5.5, low effort · approved by the owner (Shiv). Repo **BeAManCorp/dream-reel (PUBLIC: everything pushed or commented is visible to anyone)**. Read fresh every run; changes here reach the job at its next run. The hard rules in the scheduled task's own prompt always win over this file.
+
+## Issues first (feature BeAManCorp/claude-software-manager#56, epic #55)
+1. `gh api "repos/BeAManCorp/dream-reel/issues?state=open&labels=zero-sj&sort=created&direction=asc&per_page=20"` (ignore pull requests). Skip an issue labelled `in-progress` unless its newest `ZERO_SJ claim` comment is over 4 h old with no `ZERO_SJ release` after it.
+2. Take the first free one: comment `ZERO_SJ claim · ZERO_SJ_dreamreel · session $CLAUDE_CODE_REMOTE_SESSION_ID · <UTC> · branch vec/shorts · lease 4h` and add the label `in-progress`.
+3. Do it under this repository's rules and the gates in "Plan work" below (a plan with `Approved: no` still blocks code: then comment exactly what the owner must decide and release).
+4. Finish: comment `ZERO_SJ release · done|failed|released · <commit URL or reason>`, remove `in-progress`, and add `zero-sj:review` when done. Never close an issue, never edit anyone else's comment. End every comment with the Claude Code footer.
+5. One issue per run, then stop. Your own tracking story ("ZERO_SJ: the hourly job … works from zero-sj issues") is done by following steps 2–4 once with the note "claim flow works".
+6. If no issue is free, do "Plan work" below and put any matching open issue number (#n) in your commit message.
+If GitHub refuses the repository, note it in your reply and do "Plan work". Never call add_repo: in a scheduled run it waits for a person to approve it and stalls the line.
+
+## Plan work
+Branch `vec/shorts` only (base `main`). Never push personal data or secrets. Mission: make Dream Reel the offline Shorts renderer for the Zero apps: guide/script → scenes → frames (Local Dream) → voice-over (device text-to-speech) → burned-in captions → 9:16 MP4 → share to the YouTube app; a small module other apps can call; zero cost, offline; label realistic AI content when posted.
+1. `git fetch origin`; `git checkout vec/shorts` (or `git checkout -b vec/shorts origin/main`); `git pull --no-rebase origin vec/shorts`.
+2. If docs/factory/PLAN.md is missing: write it (first line `Approved: no`; mission; 5–10 small tasks: ID | status | after | task | done when | issue) and docs/factory/STATE.md (run log + "Needs the owner"). Commit, push, stop. If `Approved: no`: reply "waiting for plan approval" and stop. Never approve it yourself.
+3. Build: claim the first ready `todo` (commit + push), smallest change, run tests (add a zero-dependency test if none). Too big for one run: split the row first.
+4. Review: one subagent with model haiku on `git diff <claim>..HEAD` (security, code, UX) → PASS or must-fix; fix once.
+5. Record: mark done, one STATE.md line, push. Reply in 3 lines.
