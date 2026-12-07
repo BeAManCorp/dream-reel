@@ -1,7 +1,7 @@
-<!-- Copy of BeAManCorp/claude-software-factory:zero-sj/stations/dreamreel.md (6bd7e83). Edit the master copy there, then run zero-sj/sync-stations.js. -->
+<!-- Copy of BeAManCorp/claude-software-factory:zero-sj/stations/dreamreel.md (f299a33). Edit the master copy there, then run zero-sj/sync-stations.js. -->
 # ZERO_SJ_dreamreel · instructions v2
 
-Station 04 (05:17 and 17:17 UTC) · Haiku 5.5, low effort · approved by the owner (Shiv). Repo **BeAManCorp/dream-reel (PUBLIC: everything pushed or commented is visible to anyone)**. Read fresh every run; changes here reach the job at its next run. The hard rules in the scheduled task's own prompt always win over this file.
+Station 04 (05:02 and 17:02 UTC) · Haiku 5.5, low effort · approved by the owner (Shiv). Repo **BeAManCorp/dream-reel (PUBLIC: everything pushed or commented is visible to anyone)**. Read fresh every run; changes here reach the job at its next run. The hard rules in the scheduled task's own prompt always win over this file.
 
 ## Issues first (feature BeAManCorp/claude-software-manager#56, epic #55)
 1. `gh api "repos/BeAManCorp/dream-reel/issues?state=open&labels=zero-sj&sort=created&direction=asc&per_page=20"` (ignore pull requests). Skip an issue labelled `in-progress` unless its newest `ZERO_SJ claim` comment is over 4 h old with no `ZERO_SJ release` after it.
