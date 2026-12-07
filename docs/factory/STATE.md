@@ -1,7 +1,8 @@
 # Factory state · vec/shorts
 
 ## Run log
-- 2026-12-07 04:3x UTC · station 04 · issue #1 claimed (claim flow works) · PLAN.md written with `Approved: no` · no code started, waiting for plan approval.
+- 2026-12-07 04:3x UTC · station 04 · issue #1 claimed, then released (claim flow works) · PLAN.md written.
+- 2026-12-07 interactive · owner approved the plan (scope cut, harness direction) · H1–H4 done: agent registry, judge, task runner, background-worker hook · 10 unit tests pass (`node --test harness/harness.test.js`).
 
 ## Needs the owner
-- Approve docs/factory/PLAN.md (set `Approved: yes`) or change the scope. Until then no code is written.
+- Nothing open. Next: S1–S4 (caption timing, voice-over stub, share stub, render() surface) when you say go.

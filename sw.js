@@ -1,7 +1,21 @@
 // Dream Reel offline support: keeps a copy of the app so it opens without internet.
 // It only handles this site's own files. Requests to Local Dream (127.0.0.1) are never touched.
-const CACHE = "dream-reel-v7";
-const FILES = ["./", "./index.html", "./dream-reel-full.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "dream-reel-v8";
+const FILES = ["./", "./index.html", "./dream-reel-full.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./harness/harness.js"];
+
+// Agent harness: the judge (decision maker) runs here in the background worker.
+importScripts("./harness/harness.js");
+
+// Judge requests: { type: "harness.judge", candidates: [{ id, output, error? }] }.
+// The worker answers with the best candidate. No timers run here, so idle cost is zero.
+self.addEventListener("message", (e) => {
+  const d = e.data;
+  if (!d || d.type !== "harness.judge" || !Array.isArray(d.candidates)) return;
+  const H = self.DreamHarness;
+  const result = H.judge(d.candidates.slice(0, 16), H.DEFAULT_RUBRIC);
+  const reply = e.ports && e.ports[0] ? e.ports[0] : e.source;
+  if (reply) reply.postMessage({ type: "harness.result", result });
+});
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

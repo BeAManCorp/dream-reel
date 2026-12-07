@@ -1,18 +1,22 @@
-Approved: no
+Approved: yes (owner, Shiv, 7 Dec 2026: "approve the plan, we only take what we really need, most work in the forked branch")
 
 # Dream Reel · Shorts renderer plan (branch vec/shorts)
 
-Mission: make Dream Reel the offline Shorts renderer for the Zero apps: guide/script → scenes → frames (Local Dream) → voice-over (device text-to-speech) → burned-in captions → 9:16 MP4 → share to the YouTube app. Ship a small module other apps can call. Zero cost, offline. Label realistic AI content when posted.
+Mission: make Dream Reel the offline Shorts renderer for the Zero apps: script → scenes → frames (Local Dream) → voice-over (device text-to-speech) → burned-in captions → 9:16 MP4 → share to the YouTube app. A small module other apps can call. Zero cost, offline. Label realistic AI content when posted.
+
+Direction (owner): many small agents, loaded in the background with little to no usage; a judge (decision maker) lives in the app's background worker (sw.js). Light weight. Modern harness pattern: agents propose, judge scores and picks, the runner caps calls and time.
+
+What already exists: index.html already turns scenes into frames and an MP4. The new work is the harness plus the four missing pieces below. Nothing else is in scope.
 
 ID | status | after | task | done when | issue
 ---|---|---|---|---|---
-T1 | todo | - | Define the scene model (JSON: scenes, text, duration, frame prompt) in a zero-dependency module | module exists, unit test passes | #1
-T2 | todo | T1 | Script → scenes splitter (pure function) | test with a sample script passes | #1
-T3 | todo | T1 | Caption timing generator (word-level timestamps from scene durations) | test covers edge cases (empty text, long words) | #1
-T4 | todo | T2 | Frame-generation adapter interface for Local Dream (stub + contract) | stub returns placeholder frames; contract documented | #1
-T5 | todo | T2 | Voice-over adapter interface for device text-to-speech (stub + contract) | stub returns silent track of correct length | #1
-T6 | todo | T3,T4,T5 | 9:16 export plan: frame size, fps, codec notes (no encoder yet) | document in docs/factory/ | #1
-T7 | todo | T6 | Share-to-YouTube hand-off (Android share intent contract) | contract doc + stub | #1
-T8 | todo | T6 | Small public API surface for other Zero apps (render(script, options)) | API doc with example | #1
+H1 | done | - | Agent registry: lazy load, idle unload, no polling | tests pass (harness/harness.test.js) | #1
+H2 | done | H1 | Judge: rubric scoring, stable pick, reasons, errors skipped | tests pass | #1
+H3 | done | H2 | Task runner: call cap, concurrency lanes, per-agent timeout | tests pass | #1
+H4 | done | H3 | Background worker hook: sw.js loads the judge, answers `harness.judge` messages | sw.js syntax checked; cache v8 lists harness file | #1
+S1 | todo | H4 | Caption timing (pure function: scene text → word timestamps) | zero-dependency test passes | #1
+S2 | todo | S1 | Voice-over adapter for device text-to-speech (stub + contract) | stub returns a silent track of the right length | #1
+S3 | todo | S2 | Share-to-YouTube hand-off (Android share intent, stub) | contract note plus stub | #1
+S4 | todo | S3 | Public call surface `render(scenes, options)` reusing the existing frame→MP4 path | one example in README | #1
 
-Owner decisions needed before approval: confirm the scope above, and confirm that the stubs (T4, T5, T7) are acceptable before real engines are added.
+Owner decisions: none open. Dropped from the earlier draft as not needed: separate scene model and splitter (index.html already has scenes), and a separate 9:16 export plan (the existing MP4 path covers it).
