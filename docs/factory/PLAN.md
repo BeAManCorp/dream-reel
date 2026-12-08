@@ -15,7 +15,7 @@ H2 | done | H1 | Judge: rubric scoring, stable pick, reasons, errors skipped | t
 H3 | done | H2 | Task runner: call cap, concurrency lanes, per-agent timeout | tests pass | #1
 H4 | done | H3 | Background worker hook: sw.js loads the judge, answers `harness.judge` messages | sw.js syntax checked; cache v8 lists harness file | #1
 S1 | done | H4 | Caption timing (pure function: scene text → word timestamps) | zero-dependency test passes (captions/timing.test.js) | #1
-S2 | todo | S1 | Voice-over through the device text-to-speech engine (real engine, no stub) | a scene's text is spoken and recorded into the MP4 audio track on a real device; test covers the timing math | #1
+S2 | blocked | S1 | Voice-over through the device text-to-speech engine (real engine, no stub) | a scene's text is spoken and recorded into the MP4 audio track on a real device; test covers the timing math | #1
 S3 | todo | S2 | Share-to-YouTube hand-off through the real Android share intent (no stub) | the finished MP4 opens in the YouTube app's upload screen on a real device | #1
 S4 | todo | S3 | Public call surface `render(scenes, options)` reusing the existing frame→MP4 path | one example in README | #1
 

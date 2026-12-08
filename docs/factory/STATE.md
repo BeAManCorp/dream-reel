@@ -6,5 +6,7 @@
 
 - 2026-12-07 17:0x UTC · station 04 · issue #1 claimed · S1 caption timing done (captions/timing.js, 7 tests pass) · no stubs · review done inline.
 
+- 2026-12-08 05:0x UTC · station 04 · issue #1 claimed · S2 (device text-to-speech into the MP4) blocked: needs a real Android device and an approach decision; no stub shipped.
+
 ## Needs the owner
-- Nothing open. Next: S2 (voice-over through the real device text-to-speech engine). Per the owner's rule, if the real engine can't be reached from the web app, stop and ask; no stub.
+- Nothing open. S2 is blocked. Decision needed: how to capture device speech into the MP4 audio track. Options: (a) Web Speech API in the page plus tab-audio capture, which only works if the browser can record speech output; (b) a small Android bridge to the native TTS engine that writes a WAV for the page to mux. Owner to choose (a) or (b), or say which device and browser to test on.
